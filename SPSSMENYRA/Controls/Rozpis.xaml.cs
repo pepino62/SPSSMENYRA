@@ -94,8 +94,8 @@ namespace SPSSMENYRA
                 {
                     if (pageBase.DataSource())       // naplni zdroj dat
                     {
-                        USERDATAGRID1.RefreshSourceData( false );  // false - bez znovunaplneni dat
-                        USERDATAGRID2.RefreshSourceData( false );
+                        USERDATAGRID1.RefreshSourceData( false, clearFilter: false );  // false - bez znovunaplneni dat
+                        USERDATAGRID2.RefreshSourceData( false, clearFilter: false );
                         pageBase.SoucetDne();
                     }
                 }

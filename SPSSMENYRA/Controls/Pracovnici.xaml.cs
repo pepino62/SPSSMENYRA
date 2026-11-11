@@ -75,7 +75,7 @@ namespace SPSSMENYRA
                 using (new WaitCursor())
                 {
                     if (pageBase.DataSource())       // naplni zdroj dat
-                        USERDATAGRID1.RefreshSourceData( false );  // false - bez znovunaplneni dat
+                        USERDATAGRID1.RefreshSourceData( false, clearFilter: false );  // false - bez znovunaplneni dat
                 }
             }
         }
