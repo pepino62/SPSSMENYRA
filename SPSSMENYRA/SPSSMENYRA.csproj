@@ -97,7 +97,7 @@
 
   <ItemGroup>
     <Resource Include="sportis.ico" />
-    <Resource Include="sportis.gif" />
+    <Resource Include="JIS_START.png" />
   </ItemGroup>
 
   <!-- SDK-style cleanup -->

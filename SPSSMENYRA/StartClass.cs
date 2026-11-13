@@ -16,6 +16,8 @@ namespace SPSSMENYRA
         [STAThread()]
         static void Main(string[] args)
         {
+            JisSplash.Zobraz();     // startovaci obrazek JIS_START.png (generuje JisResources\Nastroje\JisStart.ps1)
+
 
             JisApplication app = new JisApplication() { ShutdownMode = ShutdownMode.OnLastWindowClose };
             try
