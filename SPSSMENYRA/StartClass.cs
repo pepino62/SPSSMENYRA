@@ -7,6 +7,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace SPSSMENYRA
 {
@@ -62,6 +63,8 @@ namespace SPSSMENYRA
                 jisBackground = new SolidColorBrush( (Color)ColorConverter.ConvertFromString( "#3B4F81" ) );  // fialova
                 Name = Goa.AppName;                           // nutne napr. pro ulozeni velikosti apolohy
                 Title = $"Sportis, {Smena.Titul} Služby ( ver: {Goa.Version} - {new FileInfo( Assembly.GetExecutingAssembly().Location ).LastWriteTime} )";
+                // ikona podle varianty - na hlavnim panelu odlisi soucasne spustene R.A. a ATK (exe ma ikonu R.A.)
+                Icon = BitmapFrame.Create( new Uri( $"pack://application:,,,/SPSSMENYRA;component/{(Smena.JeRA ? "smeny_ra" : "smeny_atk")}.ico" ) );
                 SpravaForms.SetForm( "read", this, "" );    // nacte polohu a velikost formulare
 
                 SetBlur( 100, br: new SolidColorBrush( (Color)ColorConverter.ConvertFromString( "#CAD3EF" ) ) );

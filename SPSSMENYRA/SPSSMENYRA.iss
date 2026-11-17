@@ -53,8 +53,11 @@ Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\DefaultIcon"; ValueType: s
 Root: HKA; Subkey: "Software\Classes\{#MyAppAssocKey}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+; dva zastupci - varianta R.A. a ATK, kazdy s vlastni ikonou (smeny_ra.ico / smeny_atk.ico vedle exe)
+Name: "{autoprograms}\Směny R.A."; Filename: "{app}\{#MyAppExeName}"; Parameters: "RA"; IconFilename: "{app}\smeny_ra.ico"
+Name: "{autoprograms}\Směny ATK"; Filename: "{app}\{#MyAppExeName}"; Parameters: "ATK"; IconFilename: "{app}\smeny_atk.ico"
+Name: "{autodesktop}\Směny R.A."; Filename: "{app}\{#MyAppExeName}"; Parameters: "RA"; IconFilename: "{app}\smeny_ra.ico"; Tasks: desktopicon
+Name: "{autodesktop}\Směny ATK"; Filename: "{app}\{#MyAppExeName}"; Parameters: "ATK"; IconFilename: "{app}\smeny_atk.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent

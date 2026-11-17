@@ -41,8 +41,10 @@ Zapíše gridy SMENY_ROZPIS, SMENY_PRACOVNICI, SMENY_SUMARIZACE a SMENY_PRAC_SEZ
 Na konci vypíše počty sloupců: 10, 7, 17, 10.
 
 ## 5. Zástupci na ploše
-- **R.A. služby** – cíl: `"<adresář programu>\SPSSMENYRA.exe" RA`
-- **ATK služby** – cíl: `"<adresář programu>\SPSSMENYRA.exe" ATK`
+- **R.A. služby** – cíl: `"<adresář programu>\SPSSMENYRA.exe" RA`, ikona: `<adresář programu>\smeny_ra.ico` (oranžová)
+- **ATK služby** – cíl: `"<adresář programu>\SPSSMENYRA.exe" ATK`, ikona: `<adresář programu>\smeny_atk.ico` (zelená)
+
+Instalátor (`SPSSMENYRA.iss`) oba zástupce s ikonami vytvoří sám. Okno programu si ikonu podle varianty nastaví samo.
 
 ## 6. Kontrola po nasazení
 1. Spustit R.A. – titulek okna „Sportis, R.A. Služby“, přihlásit se uživatelem s rolí 002.

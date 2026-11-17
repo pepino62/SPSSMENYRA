@@ -13,7 +13,7 @@
     <RootNamespace>SPSSMENYRA</RootNamespace>
     <AssemblyName>SPSSMENYRA</AssemblyName>
     <StartupObject>SPSSMENYRA.StartClass</StartupObject>
-    <ApplicationIcon>sportis.ico</ApplicationIcon>
+    <ApplicationIcon>smeny_ra.ico</ApplicationIcon>
 
 	<Version>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\version.txt').Trim())</Version>
     <AssemblyVersion>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\version.txt').Trim()).0</AssemblyVersion>
@@ -95,8 +95,14 @@
 
   <!-- splash / icons -->
 
+  <!-- exe ma ikonu R.A. (vychozi varianta); okno si ikonu nastavi podle varianty (StartWindow),
+       .ico se kopiruji i vedle exe - pro zastupce RA / ATK na plose (SPSSMENYRA.iss) -->
   <ItemGroup>
-    <Resource Include="sportis.ico" />
+    <Resource Include="smeny_ra.ico" />
+    <Resource Include="smeny_atk.ico" />
+    <Content Include="smeny_ra.ico;smeny_atk.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Resource Include="JIS_START.png" />
   </ItemGroup>
 
