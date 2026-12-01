@@ -1,7 +1,7 @@
 using JisResources;
-using JisResources.Sources;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Media;
 
 namespace SPSSMENYRA
 {
@@ -14,10 +14,12 @@ namespace SPSSMENYRA
 
         public HodinyDialog()
         {
+            jisBackground = new SolidColorBrush( (Color)ColorConverter.ConvertFromString( "#3B4F81" ) );  // fialova
             Name = "SmenyHodiny";
             InitializeComponent();
             jisButtonMaxVisible = false;
             jisButtonMinVisible = false;
+            SetBlur( 100, br: new SolidColorBrush( (Color)ColorConverter.ConvertFromString( "#CAD3EF" ) ) );
             SizeToContent = SizeToContent.WidthAndHeight;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
         }
