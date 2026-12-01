@@ -418,7 +418,8 @@ namespace SPSSMENYRA
                 bool casovy = $"{row[ "f003" ]}" == RozpisSluzba.CasovyRadek;
 
                 if (typ == "X" && casovy)
-                    Nabidka( $"SELECT t2.ft201 AS fkod, CONCAT(t2.ft202, '   ', FORMAT(t2.ft203, 1)) AS fnazev FROM {Smena.T2} t2 WHERE t2.f0 = '' ORDER BY t2.ft204",
+                    // ft202 (cp1250) prevest na utf8mb4 - MariaDB jinak hlasi Illegal mix of collations s textem a FORMAT() (MySQL 8 to prevede sam)
+                    Nabidka( $"SELECT t2.ft201 AS fkod, CONCAT(CONVERT(t2.ft202 USING utf8mb4), '   ', FORMAT(t2.ft203, 1)) AS fnazev FROM {Smena.T2} t2 WHERE t2.f0 = '' ORDER BY t2.ft204",
                         kod => RozpisSluzba.NastavitCas( f001, n, kod ) );
                 else if (typ == "X")
                     Nabidka( $"SELECT t3.ft301 AS fkod, t3.ft302 AS fnazev FROM {Smena.T3} t3 WHERE t3.f0 = '' ORDER BY t3.ft302",
